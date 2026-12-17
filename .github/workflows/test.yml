@@ -20,7 +20,7 @@ on:
 jobs:
   test:
     name: Test
-    runs-on: runs-on=${{ github.run_id }}/runner=2cpu-linux-x64/cache=/var/cache/magic/extras=magic-cache
+    runs-on: runs-on=${{ github.run_id }}/runner=2cpu-linux-x64
     steps:
       - name: Setup RunsOn magic cache
         uses: runs-on/action@v2

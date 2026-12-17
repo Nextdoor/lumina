@@ -20,7 +20,7 @@ on:
 jobs:
   test-e2e:
     name: Run on Ubuntu
-    runs-on: runs-on=${{ github.run_id }}/runner=4cpu-linux-x64/cache=/var/cache/magic/extras=magic-cache
+    runs-on: runs-on=${{ github.run_id }}/runner=4cpu-linux-x64
     steps:
       - name: Setup RunsOn magic cache
         uses: runs-on/action@v2

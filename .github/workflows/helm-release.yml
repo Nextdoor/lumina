@@ -32,7 +32,7 @@ env:
 jobs:
   release:
     name: Release Helm Chart
-    runs-on: runs-on=${{ github.run_id }}/runner=2cpu-linux-x64/cache=/var/cache/magic/extras=magic-cache
+    runs-on: runs-on=${{ github.run_id }}/runner=2cpu-linux-x64
     permissions:
       contents: write
       packages: write

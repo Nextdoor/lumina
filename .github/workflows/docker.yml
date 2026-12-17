@@ -33,7 +33,7 @@ jobs:
   # Build AMD64 image natively on x64 runner
   build-amd64:
     name: Build AMD64
-    runs-on: runs-on=${{ github.run_id }}/runner=4cpu-linux-x64/cache=/var/cache/magic/extras=magic-cache
+    runs-on: runs-on=${{ github.run_id }}/runner=4cpu-linux-x64
     outputs:
       image-tag: ${{ steps.meta.outputs.tags }}
       image-digest: ${{ steps.build.outputs.digest }}
@@ -92,7 +92,7 @@ jobs:
   # Build ARM64 image natively on arm64 runner
   build-arm64:
     name: Build ARM64
-    runs-on: runs-on=${{ github.run_id }}/runner=4cpu-linux-arm64/cache=/var/cache/magic/extras=magic-cache
+    runs-on: runs-on=${{ github.run_id }}/runner=4cpu-linux-arm64
     outputs:
       image-tag: ${{ steps.meta.outputs.tags }}
       image-digest: ${{ steps.build.outputs.digest }}
@@ -152,7 +152,7 @@ jobs:
   manifest:
     name: Create Manifest
     needs: [build-amd64, build-arm64]
-    runs-on: runs-on=${{ github.run_id }}/runner=2cpu-linux-x64/cache=/var/cache/magic/extras=magic-cache
+    runs-on: runs-on=${{ github.run_id }}/runner=2cpu-linux-x64
     outputs:
       image-version: ${{ steps.version.outputs.version }}
     permissions:
